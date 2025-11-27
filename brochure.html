@@ -12,15 +12,44 @@
         }
 
         @media print {
-            body { margin: 0; padding: 0; }
-            .page { page-break-after: always; }
-            .no-print { display: none; }
+            body { 
+                margin: 0; 
+                padding: 0; 
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+            .page { 
+                page-break-after: always; 
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+            
+            /* Force colors in print */
+            .cover-page {
+                background: linear-gradient(135deg, #0b2545 0%, #103b66 50%, #1770a3 100%) !important;
+            }
+            .back-cover {
+                background: linear-gradient(135deg, #0b2545 0%, #103b66 100%) !important;
+            }
+            .feature-box {
+                background: linear-gradient(135deg, #0b2545 0%, #1770a3 100%) !important;
+            }
+            .cta-section {
+                background: linear-gradient(135deg, #4a9c34 0%, #3a7c2a 100%) !important;
+            }
+            .cover-badge, .cover-footer, .contact-details {
+                background: rgba(255, 255, 255, 0.15) !important;
+            }
         }
 
         body {
             font-family: 'Arial', sans-serif;
             background: #f0f0f0;
             padding: 20px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         .brochure-container {
@@ -189,6 +218,13 @@
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            background: #f8f9fa;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
         }
 
         .showcase-image img {
@@ -469,23 +505,59 @@
             margin-bottom: 20px;
         }
 
-        .print-instructions button {
-            background: linear-gradient(135deg, #1770a3, #4a9c34);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 18px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-right: 15px;
-            box-shadow: 0 4px 15px rgba(23, 112, 163, 0.3);
-            transition: all 0.3s ease;
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
         }
 
-        .print-instructions button:hover {
+        .action-buttons button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #1770a3, #103b66);
+            color: white;
+            box-shadow: 0 4px 15px rgba(23, 112, 163, 0.4);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #4a9c34, #3a7c29);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 156, 52, 0.4);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .action-buttons button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(23, 112, 163, 0.5);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .tip-box {
+            background: #f0f9ff;
+            border-left: 4px solid #4a9c34;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .tip-box strong {
+            color: #1770a3;
         }
     </style>
 </head>
@@ -495,7 +567,7 @@
         <!-- COVER PAGE -->
         <div class="page cover-page">
             <div class="cover-logo">
-                <img src="images/logo.jpeg" alt="Safety Watch Innovations">
+                <img src="images/logo.jpeg" alt="Safety Watch Innovations" onerror="this.style.display='none'">
             </div>
             
             <div class="cover-content">
@@ -535,23 +607,23 @@
                 <p>Professional Safety Training & Emergency Response Solutions</p>
             </div>
             
-            <div class="image-showcase">
-                <div class="showcase-image">
-                    <img src="images/20250909_092545.jpg" alt="Emergency Response Training" style="background: linear-gradient(135deg, #1770a3, #4a9c34);">
-                    <div class="image-caption">
-                        <h3>Emergency Response Training</h3>
-                        <p>Professional rescue operations and height safety training with certified instructors</p>
-                    </div>
-                </div>
-                
-                <div class="showcase-image">
-                    <img src="images/IMG-20250908-WA0022.jpg" alt="Aerial Platform Operations" style="background: linear-gradient(135deg, #4a9c34, #1770a3);">
-                    <div class="image-caption">
-                        <h3>Aerial Platform Safety</h3>
-                        <p>Working at height safety protocols and equipment operation training</p>
-                    </div>
-                </div>
-            </div>
+          <div class="image-showcase">
+    <div class="showcase-image">
+        <img src="images/20250909_092545.jpg" alt="Emergency Response Training" onerror="this.style.display='none'">
+        <div class="image-caption">
+            <h3>Emergency Response Training</h3>
+            <p>Professional rescue operations and height safety training with certified instructors</p>
+        </div>
+    </div>
+    
+    <div class="showcase-image">
+        <img src="images/IMG-20250908-WA0022.jpg" alt="Aerial Platform Operations" onerror="this.style.display='none'">
+        <div class="image-caption">
+            <h3>Aerial Platform Safety</h3>
+            <p>Working at height safety protocols and equipment operation training</p>
+        </div>
+    </div>
+</div>
             
             <div class="about-content">
                 <h3>Who We Are</h3>
@@ -564,98 +636,224 @@
         </div>
 
         <!-- PAGE 3 - SERVICES -->
-        <div class="page content-page">
-            <div class="page-header">
-                <h2>Our Services</h2>
-                <p>Comprehensive Safety Solutions for Every Industry</p>
+<div class="page content-page">
+    <div class="page-header">
+        <h2>Our Services</h2>
+        <p>Comprehensive Safety Solutions for Every Industry</p>
+    </div>
+    
+    <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </div>
-                    <h3>OSH Compliance & Quality Management</h3>
-                    <ul>
-                        <li>ISO 45001 Occupational Health & Safety</li>
-                        <li>ISO 9001 Quality Management Systems</li>
-                        <li>OSHA 2007 Compliance Audits</li>
-                        <li>ESG & B-Lab Readiness</li>
-                        <li>Policy Development & Documentation</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                    </div>
-                    <h3>Fleet Safety & Transport Risk Management</h3>
-                    <ul>
-                        <li>Matatu SACCO Safety Programs</li>
-                        <li>PSV Driver Competency Training</li>
-                        <li>IVMS Installation & Monitoring</li>
-                        <li>Road Risk Assessments</li>
-                        <li>Defensive Driving Courses</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24"><path d="M2 20a8 8 0 1 1 16 0"/><circle cx="10" cy="8" r="2"/></svg>
-                    </div>
-                    <h3>Construction & High-Risk Industry HSE</h3>
-                    <ul>
-                        <li>Site Safety Supervision</li>
-                        <li>Work at Height Safety Controls</li>
-                        <li>Scaffold Inspections & PTW Systems</li>
-                        <li>Excavation & Confined Space Safety</li>
-                        <li>Lifting & Rigging Operations</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-                    </div>
-                    <h3>Fire Safety & Emergency Response</h3>
-                    <ul>
-                        <li>Fire Safety Audits & Compliance</li>
-                        <li>Emergency Action Plans</li>
-                        <li>Emergency Response Team Training</li>
-                        <li>Evacuation Drills & Simulations</li>
-                        <li>Fire Equipment Maintenance</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    </div>
-                    <h3>Training & E-Learning Academy</h3>
-                    <ul>
-                        <li>Fire Safety & First Aid Certification</li>
-                        <li>Construction Safety Training</li>
-                        <li>Public Transport Safety Courses</li>
-                        <li>ISO System Awareness</li>
-                        <li>Mobile-Friendly LMS Platform</li>
-                    </ul>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                    </div>
-                    <h3>Event Safety & Crowd Management</h3>
-                    <ul>
-                        <li>Religious Events & Festivals</li>
-                        <li>Exhibitions & Trade Fairs</li>
-                        <li>Stadiums & Sports Events</li>
-                        <li>QR Code Check-In Systems</li>
-                        <li>Steward Training & Coordination</li>
-                    </ul>
-                </div>
-            </div>
+            <h3>OSH Compliance & Management Systems</h3>
+            <ul>
+                <li>ISO 45001 & 9001 Implementation</li>
+                <li>OSHA 2007 Compliance Audits</li>
+                <li>Safety Policy Development</li>
+                <li>Legal Compliance Assurance</li>
+                <li>Risk Assessment & Management</li>
+            </ul>
         </div>
+        
+        <!-- Service 2 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <h3>Event Safety Management & Crowd Protection</h3>
+            <ul>
+                <li>Crowd Control & Management</li>
+                <li>Emergency Action Planning</li>
+                <li>Venue Safety Assessments</li>
+                <li>Steward Training</li>
+                <li>Incident Prevention Systems</li>
+            </ul>
+        </div>
+        
+        <!-- Service 3 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="7.5 4.21 12 6.81 16.5 4.21"/><polyline points="7.5 19.79 7.5 14.6 3 12"/><polyline points="21 12 16.5 14.6 16.5 19.79"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Event Data Capture & Analytics</h3>
+            <ul>
+                <li>Real-time Attendance Tracking</li>
+                <li>QR Code Check-in Systems</li>
+                <li>Risk Monitoring Dashboards</li>
+                <li>Performance Analytics</li>
+                <li>Safety Metrics Reporting</li>
+            </ul>
+        </div>
+        
+        <!-- Service 4 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>OSH Training & Capacity Building</h3>
+            <ul>
+                <li>Fire Safety & First Aid Certification</li>
+                <li>Hazard Awareness Programs</li>
+                <li>Emergency Procedure Training</li>
+                <li>Safety Leadership Development</li>
+                <li>E-Learning Academy</li>
+            </ul>
+        </div>
+        
+        <!-- Service 5 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Fleet Safety & Road Risk Management</h3>
+            <ul>
+                <li>Driver Competency Assessments</li>
+                <li>IVMS Installation & Monitoring</li>
+                <li>Defensive Driving Courses</li>
+                <li>Route Safety Planning</li>
+                <li>Matatu SACCO Safety Programs</li>
+            </ul>
+        </div>
+        
+        <!-- Service 6 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <h3>Fire Safety & Emergency Response</h3>
+            <ul>
+                <li>Fire Risk Assessments</li>
+                <li>Emergency Evacuation Drills</li>
+                <li>Fire Equipment Maintenance</li>
+                <li>Response Team Training</li>
+                <li>Fire Safety Audits</li>
+            </ul>
+        </div>
+        
+        <!-- Service 7 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M2 20a8 8 0 1 1 16 0"/><circle cx="10" cy="8" r="2"/></svg>
+            </div>
+            <h3>Construction & High-Risk Industry Safety</h3>
+            <ul>
+                <li>Site Safety Supervision</li>
+                <li>Work at Height Safety</li>
+                <li>Scaffold & Confined Space Safety</li>
+                <li>Lifting & Rigging Operations</li>
+                <li>Permit to Work Systems</li>
+            </ul>
+        </div>
+        
+        <!-- Service 8 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Real Estate, Facility & Property Safety</h3>
+            <ul>
+                <li>Building Safety Inspections</li>
+                <li>Facility Risk Assessments</li>
+                <li>Safety Signage Systems</li>
+                <li>Occupant Safety Programs</li>
+                <li>Compliance Certification</li>
+            </ul>
+        </div>
+        
+        <!-- Service 9 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8c0 1.892.402 3.13 1.5 4.5L12 22l6.5-7.5c1.098-1.37 1.5-2.608 1.5-4.5a8 8 0 0 0-8-8z"/><path d="M12 6v6"/><path d="M12 12h.01"/></svg>
+            </div>
+            <h3>Agriculture & Processing Safety</h3>
+            <ul>
+                <li>Coffee & Tea Factory Safety</li>
+                <li>Dairy Processing Safety</li>
+                <li>Agricultural Machinery Safety</li>
+                <li>Chemical Handling Protocols</li>
+                <li>Worker Protection Systems</li>
+            </ul>
+        </div>
+        
+        <!-- Service 10 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+            </div>
+            <h3>Film, TV & Media Production Safety</h3>
+            <ul>
+                <li>Set Safety Supervision</li>
+                <li>Stunt & Special Effects Safety</li>
+                <li>Location Risk Assessments</li>
+                <li>Crew Safety Briefings</li>
+                <li>Equipment Safety Protocols</li>
+            </ul>
+        </div>
+        
+        <!-- Service 11 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M3.55 19.09l4.35-1.3"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Environmental Health & ESG</h3>
+            <ul>
+                <li>ESG Compliance & Reporting</li>
+                <li>Waste Management Systems</li>
+                <li>Pollution Prevention</li>
+                <li>Sustainability Planning</li>
+                <li>Environmental Audits</li>
+            </ul>
+        </div>
+        
+        <!-- Service 12 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Digital HSE Solutions & Automation</h3>
+            <ul>
+                <li>Digital Safety Reporting</li>
+                <li>Automated Safety Alerts</li>
+                <li>AI Risk Monitoring</li>
+                <li>Mobile Safety Apps</li>
+                <li>Cloud-based HSE Systems</li>
+            </ul>
+        </div>
+        
+        <!-- Service 13 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            </div>
+            <h3>PPE & Safety Equipment Supply</h3>
+            <ul>
+                <li>Certified Protective Gear</li>
+                <li>Industry-Specific PPE</li>
+                <li>Safety Equipment Sourcing</li>
+                <li>Quality Assurance</li>
+                <li>Bulk Supply Management</li>
+            </ul>
+        </div>
+        
+        <!-- Service 14 -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"/><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/></svg>
+            </div>
+            <h3>Corporate & SME Safety Programmes</h3>
+            <ul>
+                <li>Tailored Safety Plans</li>
+                <li>Safety Culture Development</li>
+                <li>Incident Reduction Programs</li>
+                <li>SME Compliance Packages</li>
+                <li>Corporate Safety Frameworks</li>
+            </ul>
+        </div>
+    </div>
+</div>
 
         <!-- PAGE 4 - WHY CHOOSE US & CTA -->
         <div class="page content-page">
@@ -726,7 +924,7 @@
         <!-- BACK COVER -->
         <div class="page back-cover">
             <div class="back-cover-logo">
-                <img src="images/logo.jpeg" alt="Safety Watch Innovations">
+                <img src="images/logo.jpeg" alt="Safety Watch Innovations" onerror="this.style.display='none'">
             </div>
             
             <h2><span>Know Safety,</span> No Pain.</h2>
@@ -773,14 +971,77 @@
             <li>Enable "Background graphics"</li>
             <li>Recommended: Print double-sided on glossy paper</li>
         </ol>
-        <button onclick="window.print()">🖨️ Print Brochure</button>
-        <p style="margin-top: 20px; color: #666;"><strong>Note:</strong> 
+        
+        <div class="action-buttons">
+            <button class="print-btn" onclick="printWithColors()">
+                🖨️ Print Brochure
+            </button>
             
+            <button class="download-btn" onclick="downloadAsPDF()">
+                📥 Download as PDF
+            </button>
+            
+            <a href="index.html">
+                <button class="back-btn">
+                    ⬅️ Back to Banner
+                </button>
+            </a>
+        </div>
+        
+        <div class="tip-box">
+            <strong>💡 Pro Tip:</strong> For best quality, save as PDF and have it professionally printed on high-quality glossy paper. The design is optimized for A4 printing with full color gradients!
+        </div>
+    </div>
 
     <script>
+        function printWithColors() {
+            // Add print-specific styles to force colors
+            const printStyles = `
+                @media print {
+                    body * {
+                        -webkit-print-color-adjust: exact !important;
+                        color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                    }
+                    .cover-page {
+                        background: linear-gradient(135deg, #0b2545 0%, #103b66 50%, #1770a3 100%) !important;
+                    }
+                    .back-cover {
+                        background: linear-gradient(135deg, #0b2545 0%, #103b66 100%) !important;
+                    }
+                    .feature-box {
+                        background: linear-gradient(135deg, #0b2545 0%, #1770a3 100%) !important;
+                    }
+                    .cta-section {
+                        background: linear-gradient(135deg, #4a9c34 0%, #3a7c2a 100%) !important;
+                    }
+                    .service-icon {
+                        background: linear-gradient(135deg, #1770a3, #4a9c34) !important;
+                    }
+                }
+            `;
+            
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = printStyles;
+            document.head.appendChild(styleSheet);
+            
+            window.print();
+            
+            // Remove the added styles after printing
+            setTimeout(() => {
+                document.head.removeChild(styleSheet);
+            }, 1000);
+        }
+
+        function downloadAsPDF() {
+            // Use the print function but suggest saving as PDF
+            printWithColors();
+        }
+
         window.onbeforeprint = function() {
             document.querySelectorAll('.page').forEach(page => {
                 page.style.margin = '0';
+                page.style.boxShadow = 'none';
             });
         };
     </script>

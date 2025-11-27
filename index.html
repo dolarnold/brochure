@@ -15,12 +15,41 @@
             body {
                 margin: 0;
                 padding: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
             }
             .banner {
                 page-break-inside: avoid;
+                width: 100% !important;
+                height: 100vh !important;
+                transform: none !important;
+                background: linear-gradient(135deg, #0b2545 0%, #103b66 40%, #1770a3 100%) !important;
+            }
+            .banner::before,
+            .banner::after {
+                display: block !important;
+                opacity: 1 !important;
+            }
+            .accent-stripe {
+                display: block !important;
             }
             .no-print {
-                display: none;
+                display: none !important;
+            }
+            
+            /* Force colors in print */
+            .service-icon {
+                background: rgba(255, 255, 255, 0.12) !important;
+                border: 3px solid rgba(74, 156, 52, 0.4) !important;
+            }
+            .badge {
+                background: rgba(255, 255, 255, 0.15) !important;
+                border: 2px solid rgba(255, 255, 255, 0.2) !important;
+            }
+            .footer {
+                background: linear-gradient(135deg, #103b66 0%, #0b2545 100%) !important;
+                border: 2px solid rgba(74, 156, 52, 0.2) !important;
             }
         }
 
@@ -28,38 +57,41 @@
             font-family: Arial, Helvetica, sans-serif;
             background: #f5f5f5;
             padding: 20px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         .banner {
-            width: 1920px;
-            height: 780px;
+            width: 800mm; /* 80cm converted to mm */
+            height: 2000mm; /* 200cm converted to mm */
             background: linear-gradient(135deg, #0b2545 0%, #103b66 40%, #1770a3 100%);
             position: relative;
             overflow: hidden;
             box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            margin: 0 auto;
         }
 
         .banner::before {
             content: '';
             position: absolute;
-            width: 700px;
-            height: 700px;
+            width: 1200px;
+            height: 1200px;
             background: radial-gradient(circle, rgba(74, 156, 52, 0.15) 0%, transparent 70%);
             border-radius: 50%;
-            top: -250px;
-            right: 200px;
+            top: -400px;
+            right: 300px;
             animation: pulse 8s ease-in-out infinite;
         }
 
         .banner::after {
             content: '';
             position: absolute;
-            width: 500px;
-            height: 500px;
+            width: 800px;
+            height: 800px;
             background: radial-gradient(circle, rgba(23, 112, 163, 0.2) 0%, transparent 70%);
             border-radius: 50%;
-            bottom: -150px;
-            left: 100px;
+            bottom: -300px;
+            left: 200px;
         }
 
         @keyframes pulse {
@@ -69,11 +101,11 @@
 
         .accent-stripe {
             position: absolute;
-            width: 800px;
-            height: 4px;
+            width: 1200px;
+            height: 6px;
             background: linear-gradient(90deg, transparent, #4a9c34, transparent);
             top: 50%;
-            right: -200px;
+            right: -300px;
             transform: rotate(-15deg);
             opacity: 0.6;
         }
@@ -81,7 +113,7 @@
         .content {
             position: relative;
             z-index: 1;
-            padding: 50px 80px;
+            padding: 80px 100px;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -97,19 +129,19 @@
         .logo-section {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 50px;
         }
 
         .logo-container {
-            width: 140px;
-            height: 140px;
+            width: 200px;
+            height: 200px;
             background: white;
-            border-radius: 15px;
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            padding: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            padding: 15px;
         }
 
         .logo-container img {
@@ -119,24 +151,24 @@
         }
 
         .company-info h1 {
-            font-size: 42px;
+            font-size: 68px;
             font-weight: 800;
             color: white;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             line-height: 1.2;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
         }
 
         .company-info .subtitle {
-            font-size: 20px;
+            font-size: 32px;
             color: #4a9c34;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             font-weight: 600;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
         }
 
         .tagline {
-            font-size: 22px;
+            font-size: 36px;
             font-weight: 600;
             color: #ffffff;
             font-style: italic;
@@ -146,24 +178,24 @@
         .badges {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
         }
 
         .badge {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
-            padding: 14px 28px;
+            padding: 20px 35px;
             border-radius: 50px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             border: 2px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
         .badge-icon {
-            width: 28px;
-            height: 28px;
+            width: 35px;
+            height: 35px;
             background: #4a9c34;
             border-radius: 50%;
             display: flex;
@@ -173,14 +205,14 @@
         }
 
         .badge-icon svg {
-            width: 16px;
-            height: 16px;
+            width: 20px;
+            height: 20px;
             fill: white;
         }
 
         .badge span {
             color: white;
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 600;
         }
 
@@ -189,16 +221,16 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            max-width: 1400px;
-            padding-top: 20px;
+            max-width: 1800px;
+            padding-top: 40px;
         }
 
         .hero h2 {
-            font-size: 68px;
+            font-size: 96px;
             font-weight: 900;
             color: white;
             line-height: 1.15;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
             text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
         }
 
@@ -207,9 +239,9 @@
         }
 
         .hero p {
-            font-size: 30px;
+            font-size: 42px;
             color: #ffffff;
-            margin-bottom: 50px;
+            margin-bottom: 70px;
             line-height: 1.4;
             opacity: 0.95;
             font-weight: 500;
@@ -217,8 +249,9 @@
 
         .services {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 35px;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
         }
 
         .service-item {
@@ -227,22 +260,22 @@
         }
 
         .service-icon {
-            width: 100px;
-            height: 100px;
+            width: 120px;
+            height: 120px;
             background: rgba(255, 255, 255, 0.12);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 18px;
+            margin: 0 auto 15px;
             border: 3px solid rgba(74, 156, 52, 0.4);
             box-shadow: 0 6px 20px rgba(0,0,0,0.2);
             transition: all 0.3s ease;
         }
 
         .service-icon svg {
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             stroke: #4a9c34;
             stroke-width: 2.5;
             fill: none;
@@ -251,7 +284,7 @@
         .service-item span {
             display: block;
             color: white;
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 700;
             line-height: 1.3;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
@@ -259,8 +292,8 @@
 
         .footer {
             background: linear-gradient(135deg, #103b66 0%, #0b2545 100%);
-            padding: 28px 45px;
-            border-radius: 15px;
+            padding: 35px 60px;
+            border-radius: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -270,21 +303,21 @@
 
         .contact-info {
             display: flex;
-            gap: 55px;
+            gap: 70px;
         }
 
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             color: white;
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 600;
         }
 
         .contact-icon {
-            width: 22px;
-            height: 22px;
+            width: 28px;
+            height: 28px;
             stroke: #4a9c34;
             stroke-width: 2.5;
             fill: none;
@@ -292,7 +325,7 @@
 
         .email-info {
             color: white;
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 600;
         }
 
@@ -303,6 +336,9 @@
             border-radius: 12px;
             box-shadow: 0 6px 20px rgba(0,0,0,0.15);
             border-left: 5px solid #1770a3;
+            max-width: 800mm;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .print-instructions h3 {
@@ -328,23 +364,47 @@
             line-height: 1.8;
         }
 
-        .print-instructions button {
-            background: linear-gradient(135deg, #1770a3, #103b66);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 18px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
+        .action-buttons {
+            display: flex;
+            gap: 15px;
             margin-top: 20px;
-            box-shadow: 0 4px 15px rgba(23, 112, 163, 0.4);
-            transition: all 0.3s ease;
+            flex-wrap: wrap;
         }
 
-        .print-instructions button:hover {
+        .action-buttons button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #1770a3, #103b66);
+            color: white;
+            box-shadow: 0 4px 15px rgba(23, 112, 163, 0.4);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #4a9c34, #3a7c29);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 156, 52, 0.4);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .action-buttons button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(23, 112, 163, 0.6);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
         .tip-box {
@@ -368,7 +428,7 @@
             <div class="header">
                 <div class="logo-section">
                     <div class="logo-container">
-                        <img src="images/logo.jpeg" alt="Safety Watch Innovations Logo">
+                        <img src="images/logo.jpeg" alt="Safety Watch Innovations Logo" onerror="this.style.display='none'">
                     </div>
                     <div class="company-info">
                         <h1>Safety Watch Innovations Limited</h1>
@@ -402,68 +462,104 @@
                 <p>From Matatu Fleets to Construction Sites to Corporate Offices</p>
 
                 <div class="services">
+                    <!-- Row 1 -->
                     <div class="service-item">
                         <div class="service-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         </div>
                         <span>OSH<br>Compliance</span>
                     </div>
                     
                     <div class="service-item">
                         <div class="service-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="1" y="3" width="15" height="13"/>
-                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-                                <circle cx="5.5" cy="18.5" r="2.5"/>
-                                <circle cx="18.5" cy="18.5" r="2.5"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                         </div>
                         <span>Fleet<br>Safety</span>
                     </div>
                     
                     <div class="service-item">
                         <div class="service-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M2 20a8 8 0 1 1 16 0"/>
-                                <circle cx="10" cy="8" r="2"/>
-                                <path d="M15 13a4 4 0 0 1 8 0"/>
-                                <circle cx="19" cy="8" r="2"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M2 20a8 8 0 1 1 16 0"/><circle cx="10" cy="8" r="2"/></svg>
                         </div>
                         <span>Construction<br>HSE</span>
                     </div>
                     
                     <div class="service-item">
                         <div class="service-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
                         </div>
                         <span>Fire<br>Safety</span>
                     </div>
                     
                     <div class="service-item">
                         <div class="service-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                         </div>
                         <span>Training<br>Academy</span>
                     </div>
                     
                     <div class="service-item">
                         <div class="service-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                <circle cx="9" cy="7" r="4"/>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                         </div>
                         <span>Event<br>Safety</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="7.5 4.21 12 6.81 16.5 4.21"/></svg>
+                        </div>
+                        <span>Data<br>Analytics</span>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <span>Real Estate<br>Safety</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8c0 1.892.402 3.13 1.5 4.5L12 22l6.5-7.5c1.098-1.37 1.5-2.608 1.5-4.5a8 8 0 0 0-8-8z"/></svg>
+                        </div>
+                        <span>Agriculture<br>Safety</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/></svg>
+                        </div>
+                        <span>Media<br>Production</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M3.55 19.09l4.35-1.3"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <span>ESG &<br>Sustainability</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <span>Digital<br>Solutions</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        </div>
+                        <span>PPE<br>Supply</span>
+                    </div>
+                    
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"/><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/></svg>
+                        </div>
+                        <span>Corporate<br>Programmes</span>
                     </div>
                 </div>
             </div>
@@ -512,42 +608,92 @@
                     <li>Set margins to <strong>None</strong> or <strong>Minimum</strong></li>
                     <li>Uncheck <strong>Headers and footers</strong></li>
                     <li><strong>Enable Background graphics</strong> (Very Important!)</li>
+                    <li>Check <strong>"Background colors and images"</strong> in print options</li>
                 </ul>
             </li>
             <li><strong>For Professional Printing:</strong> Save as PDF and send to your print shop</li>
-            <li><strong>Recommended Print Sizes:</strong>
+            <li><strong>Recommended Print Size:</strong>
                 <ul>
-                    <li>Roller Banner: 85cm × 200cm</li>
+                    <li><strong>80cm × 200cm Roller Banner</strong> (Current Design)</li>
                     <li>Trade Show Backdrop: 3m × 2.4m</li>
                     <li>Wall Banner: Custom based on your space</li>
                 </ul>
             </li>
         </ol>
-        <button onclick="window.print()">🖨️ Print Banner Now</button>
+        
+        <div class="action-buttons">
+            <button class="print-btn" onclick="printWithColors()">
+                🖨️ Print Banner Now
+            </button>
+            
+            <button class="download-btn" onclick="downloadAsPDF()">
+                📥 Download as PDF
+            </button>
+            
+            <a href="brochure.html">
+                <button class="next-btn">
+                    ➡️ Next Page (Brochure)
+                </button>
+            </a>
+        </div>
         
         <div class="tip-box">
-            <strong>💡 Pro Tip:</strong> For best quality, save as PDF and have it professionally printed on high-quality vinyl or fabric material. The design is optimized for large format printing!
+            <strong>💡 Pro Tip:</strong> For best quality, save as PDF and have it professionally printed on high-quality vinyl or fabric material. The design is optimized for 80cm × 200cm large format printing!
         </div>
-       <a href="brochure.html">
-    <button style="
-        background-color: #007bff;
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        margin-top: 10px;
-        display: block;
-    ">Next Page leads to Brochure</button>
-</a>
     </div>
 
-
     <script>
+        function printWithColors() {
+            // Force print with colors
+            const originalStyles = document.querySelector('style').textContent;
+            const printStyles = `
+                @media print {
+                    body * {
+                        -webkit-print-color-adjust: exact !important;
+                        color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                    }
+                    .banner {
+                        background: linear-gradient(135deg, #0b2545 0%, #103b66 40%, #1770a3 100%) !important;
+                        -webkit-print-color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                    }
+                    .footer {
+                        background: linear-gradient(135deg, #103b66 0%, #0b2545 100%) !important;
+                    }
+                    .service-icon {
+                        background: rgba(255, 255, 255, 0.12) !important;
+                        border: 3px solid rgba(74, 156, 52, 0.4) !important;
+                    }
+                    .badge {
+                        background: rgba(255, 255, 255, 0.15) !important;
+                    }
+                    .badge-icon {
+                        background: #4a9c34 !important;
+                    }
+                }
+            `;
+            
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = printStyles;
+            document.head.appendChild(styleSheet);
+            
+            window.print();
+            
+            // Remove the added styles after printing
+            setTimeout(() => {
+                document.head.removeChild(styleSheet);
+            }, 1000);
+        }
+
+        function downloadAsPDF() {
+            // For PDF download, we'll use the browser's print to PDF feature
+            printWithColors();
+        }
+
         window.onbeforeprint = function() {
             document.querySelector('.banner').style.transform = 'scale(1)';
         };
     </script>
 </body>
 </html>
-
