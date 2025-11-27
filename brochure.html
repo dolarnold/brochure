@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Watch Innovations - Professional Brochure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @media print {
+            body { margin: 0; padding: 0; }
+            .page { page-break-after: always; }
+            .no-print { display: none; }
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .brochure-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* COVER PAGE */
+        .cover-page {
+            background: linear-gradient(135deg, #0b2545 0%, #103b66 50%, #1770a3 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px;
+            position: relative;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(74, 156, 52, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+        }
+
+        .cover-logo {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cover-logo img {
+            width: 180px;
+            height: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .cover-content h1 {
+            font-size: 56px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .cover-content h1 span {
+            color: #4a9c34;
+        }
+
+        .cover-content .tagline {
+            font-size: 32px;
+            color: #4a9c34;
+            font-weight: 700;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .cover-content p {
+            font-size: 24px;
+            color: white;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cover-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .cover-badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cover-footer {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item strong {
+            color: #4a9c34;
+        }
+
+        /* PAGE 2 - ABOUT US WITH IMAGES */
+        .content-page {
+            padding: 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #4a9c34;
+        }
+
+        .page-header h2 {
+            font-size: 48px;
+            color: #0b2545;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .image-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .showcase-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(11, 37, 69, 0.95));
+            padding: 30px 20px 15px;
+            color: white;
+        }
+
+        .image-caption h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: #4a9c34;
+        }
+
+        .image-caption p {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .about-content {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 6px solid #4a9c34;
+        }
+
+        .about-content h3 {
+            font-size: 28px;
+            color: #0b2545;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* PAGE 3 - SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: #4a9c34;
+            box-shadow: 0 8px 25px rgba(74, 156, 52, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1770a3, #4a9c34);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .service-icon svg {
+            width: 35px;
+            height: 35px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            color: #0b2545;
+            margin-bottom: 15px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4a9c34;
+            font-weight: bold;
+        }
+
+        /* PAGE 4 - WHY CHOOSE US */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #0b2545 0%, #1770a3 100%);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .feature-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #4a9c34;
+            margin-bottom: 10px;
+        }
+
+        .feature-box h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4a9c34 0%, #3a7c2a 100%);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #0b2545;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* BACK COVER */
+        .back-cover {
+            background: linear-gradient(135deg, #0b2545 0%, #103b66 100%);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .back-cover-logo {
+            margin-bottom: 40px;
+        }
+
+        .back-cover-logo img {
+            width: 200px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        .back-cover h2 {
+            font-size: 42px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .back-cover h2 span {
+            color: #4a9c34;
+        }
+
+        .contact-details {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .contact-details h3 {
+            color: #4a9c34;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info-item {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .contact-info-item strong {
+            color: #4a9c34;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .social-media {
+            margin-top: 30px;
+        }
+
+        .social-media p {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* PRINT INSTRUCTIONS */
+        .print-instructions {
+            background: white;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 1200px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .print-instructions h3 {
+            color: #0b2545;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .print-instructions button {
+            background: linear-gradient(135deg, #1770a3, #4a9c34);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(23, 112, 163, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .print-instructions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(23, 112, 163, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="brochure-container">
+        
+        <!-- COVER PAGE -->
+        <div class="page cover-page">
+            <div class="cover-logo">
+                <img src="images/logo.jpeg" alt="Safety Watch Innovations">
+            </div>
+            
+            <div class="cover-content">
+                <h1>Safety Watch<br><span>Innovations Limited</span></h1>
+                <div class="tagline">"Know Safety, No Pain."</div>
+                <p>Your Trusted Partner in Occupational Safety,<br>Health & Emergency Response Excellence</p>
+                
+                <div class="cover-badges">
+                    <div class="cover-badge">ISO 45001 & 9001 Certified</div>
+                    <div class="cover-badge">500+ Clients Nationwide</div>
+                    <div class="cover-badge">DOSH Registered</div>
+                </div>
+            </div>
+            
+            <div class="cover-footer">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <strong>📞 Phone:</strong> +254 765 420 029 / +254 792 535 053
+                    </div>
+                    <div class="contact-item">
+                        <strong>📧 Email:</strong> info@safetywatchinnovationslimited.com
+                    </div>
+                    <div class="contact-item">
+                        <strong>🌐 Website:</strong> www.safetywatchinnovations.com
+                    </div>
+                    <div class="contact-item">
+                        <strong>📍 Location:</strong> Nairobi, Kenya
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2 - ABOUT US WITH IMAGES -->
+        <div class="page content-page">
+            <div class="page-header">
+                <h2>About Us</h2>
+                <p>Professional Safety Training & Emergency Response Solutions</p>
+            </div>
+            
+            <div class="image-showcase">
+                <div class="showcase-image">
+                    <img src="images/20250909_092545.jpg" alt="Emergency Response Training" style="background: linear-gradient(135deg, #1770a3, #4a9c34);">
+                    <div class="image-caption">
+                        <h3>Emergency Response Training</h3>
+                        <p>Professional rescue operations and height safety training with certified instructors</p>
+                    </div>
+                </div>
+                
+                <div class="showcase-image">
+                    <img src="images/IMG-20250908-WA0022.jpg" alt="Aerial Platform Operations" style="background: linear-gradient(135deg, #4a9c34, #1770a3);">
+                    <div class="image-caption">
+                        <h3>Aerial Platform Safety</h3>
+                        <p>Working at height safety protocols and equipment operation training</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-content">
+                <h3>Who We Are</h3>
+                <p>Safety Watch Innovations Limited is Kenya's leading provider of comprehensive Occupational Safety and Health (OSH) solutions. With over a decade of experience, we specialize in delivering world-class safety training, emergency response services, and compliance consulting across diverse industries.</p>
+                
+                <p>Our team of DOSH-registered safety professionals and emergency responders brings international best practices to every project. From construction sites to corporate offices, from matatu fleets to large-scale events, we ensure your operations meet the highest safety standards.</p>
+                
+                <p><strong>Our Mission:</strong> To create safer workplaces across Kenya and East Africa by providing innovative safety solutions, expert training, and responsive emergency services that protect lives and enhance operational excellence.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 3 - SERVICES -->
+        <div class="page content-page">
+            <div class="page-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive Safety Solutions for Every Industry</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>OSH Compliance & Quality Management</h3>
+                    <ul>
+                        <li>ISO 45001 Occupational Health & Safety</li>
+                        <li>ISO 9001 Quality Management Systems</li>
+                        <li>OSHA 2007 Compliance Audits</li>
+                        <li>ESG & B-Lab Readiness</li>
+                        <li>Policy Development & Documentation</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <h3>Fleet Safety & Transport Risk Management</h3>
+                    <ul>
+                        <li>Matatu SACCO Safety Programs</li>
+                        <li>PSV Driver Competency Training</li>
+                        <li>IVMS Installation & Monitoring</li>
+                        <li>Road Risk Assessments</li>
+                        <li>Defensive Driving Courses</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M2 20a8 8 0 1 1 16 0"/><circle cx="10" cy="8" r="2"/></svg>
+                    </div>
+                    <h3>Construction & High-Risk Industry HSE</h3>
+                    <ul>
+                        <li>Site Safety Supervision</li>
+                        <li>Work at Height Safety Controls</li>
+                        <li>Scaffold Inspections & PTW Systems</li>
+                        <li>Excavation & Confined Space Safety</li>
+                        <li>Lifting & Rigging Operations</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    </div>
+                    <h3>Fire Safety & Emergency Response</h3>
+                    <ul>
+                        <li>Fire Safety Audits & Compliance</li>
+                        <li>Emergency Action Plans</li>
+                        <li>Emergency Response Team Training</li>
+                        <li>Evacuation Drills & Simulations</li>
+                        <li>Fire Equipment Maintenance</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <h3>Training & E-Learning Academy</h3>
+                    <ul>
+                        <li>Fire Safety & First Aid Certification</li>
+                        <li>Construction Safety Training</li>
+                        <li>Public Transport Safety Courses</li>
+                        <li>ISO System Awareness</li>
+                        <li>Mobile-Friendly LMS Platform</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    </div>
+                    <h3>Event Safety & Crowd Management</h3>
+                    <ul>
+                        <li>Religious Events & Festivals</li>
+                        <li>Exhibitions & Trade Fairs</li>
+                        <li>Stadiums & Sports Events</li>
+                        <li>QR Code Check-In Systems</li>
+                        <li>Steward Training & Coordination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 - WHY CHOOSE US & CTA -->
+        <div class="page content-page">
+            <div class="page-header">
+                <h2>Why Choose Us</h2>
+                <p>Proven Excellence in Safety Solutions</p>
+            </div>
+            
+            <div class="why-choose-grid">
+                <div class="feature-box">
+                    <div class="feature-number">500+</div>
+                    <h4>Clients Served</h4>
+                    <p>Trusted by leading organizations across Kenya and East Africa</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-number">10+</div>
+                    <h4>Years Experience</h4>
+                    <p>Over a decade of safety excellence and industry expertise</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-number">100%</div>
+                    <h4>Certified Team</h4>
+                    <p>DOSH-registered professionals with international certifications</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-number">24/7</div>
+                    <h4>Emergency Response</h4>
+                    <p>Round-the-clock availability for urgent safety needs</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-number">15+</div>
+                    <h4>Industry Sectors</h4>
+                    <p>Comprehensive solutions across diverse industries</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-number">ISO</div>
+                    <h4>Certified Systems</h4>
+                    <p>ISO 45001 & 9001 certified for quality assurance</p>
+                </div>
+            </div>
+            
+            <div class="about-content" style="margin: 40px 0;">
+                <h3>Our Commitment to Excellence</h3>
+                <p><strong>Expert Team:</strong> Our DOSH-registered safety officers and emergency response professionals bring years of field experience and continuous training.</p>
+                
+                <p><strong>Technology-Driven:</strong> We leverage cutting-edge safety management systems, IVMS technology, and e-learning platforms to deliver efficient solutions.</p>
+                
+                <p><strong>Client-Focused:</strong> From initial consultation to post-project support, we work closely with you to ensure safety compliance and operational excellence.</p>
+                
+                <p><strong>Proven Track Record:</strong> Our portfolio includes successful projects with major corporations, government agencies, transport operators, and event organizers.</p>
+            </div>
+            
+            <div class="cta-section">
+                <h2>Ready to Enhance Your Safety Standards?</h2>
+                <p>Contact us today for a free consultation and discover how we can protect your people and operations</p>
+                <div class="cta-buttons">
+                    <a href="tel:+254765420029" class="cta-button">📞 Call Us Now</a>
+                    <a href="mailto:info@safetywatchinnovationslimited.com" class="cta-button">📧 Request Proposal</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- BACK COVER -->
+        <div class="page back-cover">
+            <div class="back-cover-logo">
+                <img src="images/logo.jpeg" alt="Safety Watch Innovations">
+            </div>
+            
+            <h2><span>Know Safety,</span> No Pain.</h2>
+            
+            <div class="contact-details">
+                <h3>Get In Touch</h3>
+                
+                <div class="contact-info-item">
+                    <strong>📞 Phone</strong>
+                    +254 765 420 029<br>
+                    +254 792 535 053
+                </div>
+                
+                <div class="contact-info-item">
+                    <strong>📧 Email</strong>
+                    info@safetywatchinnovationslimited.com
+                </div>
+                
+                <div class="contact-info-item">
+                    <strong>🌐 Website</strong>
+                    www.safetywatchinnovations.com
+                </div>
+                
+                <div class="contact-info-item">
+                    <strong>📍 Location</strong>
+                    Nairobi, Kenya
+                </div>
+                
+                <div class="social-media">
+                    <p>Follow us on social media for safety tips and updates</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT INSTRUCTIONS -->
+    <div class="print-instructions no-print">
+        <h3>📄 Print Your Professional Brochure</h3>
+        <p><strong>Instructions:</strong></p>
+        <ol style="margin: 20px 0 20px 25px; line-height: 2;">
+            <li>Click "Print Brochure" below</li>
+            <li>Select "Save as PDF" for professional printing</li>
+            <li>Choose "Portrait" orientation</li>
+            <li>Enable "Background graphics"</li>
+            <li>Recommended: Print double-sided on glossy paper</li>
+        </ol>
+        <button onclick="window.print()">🖨️ Print Brochure</button>
+        <p style="margin-top: 20px; color: #666;"><strong>Note:</strong> 
+            
+
+    <script>
+        window.onbeforeprint = function() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.margin = '0';
+            });
+        };
+    </script>
+</body>
+</html>
